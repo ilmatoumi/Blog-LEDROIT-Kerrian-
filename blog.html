@@ -1,0 +1,1044 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>LEDROIT Kerrian — blog BTS SIO SISR</title>
+  <link href="https://fonts.googleapis.com/css2?family=JetBrains+Mono:wght@400;600;700&family=Inter:wght@300;400;500;600&display=swap" rel="stylesheet" />
+  <style>
+    :root {
+      --bg: #0d1117;
+      --surface: #161b22;
+      --surface2: #1f2937;
+      --border: #30363d;
+      --accent: #00d9ff;
+      --accent2: #7c3aed;
+      --text: #e6edf3;
+      --muted: #8b949e;
+      --tag-bg: #1f2937;
+      --green: #39d353;
+    }
+
+    * { margin: 0; padding: 0; box-sizing: border-box; }
+
+    body {
+      font-family: 'Inter', sans-serif;
+      background: var(--bg);
+      color: var(--text);
+      line-height: 1.6;
+    }
+
+    /* ── NAVBAR ── */
+    nav {
+      position: sticky;
+      top: 0;
+      z-index: 100;
+      background: rgba(13, 17, 23, 0.85);
+      backdrop-filter: blur(12px);
+      border-bottom: 1px solid var(--border);
+      padding: 0 2rem;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      height: 60px;
+    }
+
+    .nav-logo {
+      font-family: 'JetBrains Mono', monospace;
+      font-weight: 700;
+      font-size: 1rem;
+      color: var(--accent);
+      text-decoration: none;
+      display: flex;
+      align-items: center;
+      gap: 0.5rem;
+    }
+
+    .nav-logo::before {
+      content: '>';
+      color: var(--green);
+    }
+
+    .nav-links {
+      display: flex;
+      gap: 2rem;
+      list-style: none;
+    }
+
+    .nav-links a {
+      font-size: 0.85rem;
+      color: var(--muted);
+      text-decoration: none;
+      transition: color 0.2s;
+      font-family: 'JetBrains Mono', monospace;
+    }
+
+    .nav-links a:hover { color: var(--accent); }
+
+    /* ── HERO ── */
+    .hero {
+      position: relative;
+      padding: 6rem 2rem 5rem;
+      text-align: center;
+      overflow: hidden;
+    }
+
+    .hero-grid {
+      position: absolute;
+      inset: 0;
+      background-image:
+        linear-gradient(var(--border) 1px, transparent 1px),
+        linear-gradient(90deg, var(--border) 1px, transparent 1px);
+      background-size: 40px 40px;
+      opacity: 0.35;
+    }
+
+    .hero-glow {
+      position: absolute;
+      top: -100px;
+      left: 50%;
+      transform: translateX(-50%);
+      width: 600px;
+      height: 400px;
+      background: radial-gradient(ellipse, rgba(0, 217, 255, 0.12) 0%, transparent 70%);
+      pointer-events: none;
+    }
+
+    .hero-eyebrow {
+      position: relative;
+      font-family: 'JetBrains Mono', monospace;
+      font-size: 0.78rem;
+      color: var(--green);
+      letter-spacing: 0.12em;
+      text-transform: uppercase;
+      margin-bottom: 1.5rem;
+    }
+
+    .hero h1 {
+      position: relative;
+      font-size: clamp(2.2rem, 5vw, 3.8rem);
+      font-weight: 600;
+      line-height: 1.15;
+      letter-spacing: -0.02em;
+      max-width: 750px;
+      margin: 0 auto 1.5rem;
+    }
+
+    .hero h1 span {
+      color: var(--accent);
+    }
+
+    .hero p {
+      position: relative;
+      color: var(--muted);
+      font-size: 1.05rem;
+      max-width: 520px;
+      margin: 0 auto 2.5rem;
+    }
+
+    .hero-badges {
+      position: relative;
+      display: flex;
+      gap: 0.75rem;
+      justify-content: center;
+      flex-wrap: wrap;
+    }
+
+    .badge {
+      font-family: 'JetBrains Mono', monospace;
+      font-size: 0.75rem;
+      padding: 0.35rem 0.9rem;
+      border-radius: 4px;
+      border: 1px solid var(--border);
+      background: var(--surface);
+      color: var(--muted);
+    }
+
+    .badge.active {
+      border-color: var(--accent);
+      color: var(--accent);
+      background: rgba(0, 217, 255, 0.07);
+    }
+
+    /* ── TERMINAL WIDGET ── */
+    .terminal {
+      max-width: 680px;
+      margin: 3rem auto 0;
+      border-radius: 8px;
+      border: 1px solid var(--border);
+      background: var(--surface);
+      overflow: hidden;
+      position: relative;
+    }
+
+    .terminal-bar {
+      background: var(--surface2);
+      padding: 0.65rem 1rem;
+      display: flex;
+      align-items: center;
+      gap: 0.5rem;
+      border-bottom: 1px solid var(--border);
+    }
+
+    .dot { width: 12px; height: 12px; border-radius: 50%; }
+    .dot.red   { background: #ff5f57; }
+    .dot.yellow{ background: #ffbd2e; }
+    .dot.green { background: #28c940; }
+
+    .terminal-title {
+      font-family: 'JetBrains Mono', monospace;
+      font-size: 0.72rem;
+      color: var(--muted);
+      margin-left: auto;
+      margin-right: auto;
+    }
+
+    .terminal-body {
+      padding: 1.25rem 1.5rem;
+      font-family: 'JetBrains Mono', monospace;
+      font-size: 0.82rem;
+      line-height: 1.9;
+    }
+
+    .terminal-body .prompt { color: var(--green); }
+    .terminal-body .cmd    { color: var(--text); }
+    .terminal-body .out    { color: var(--muted); }
+    .terminal-body .accent { color: var(--accent); }
+    .terminal-body .cursor {
+      display: inline-block;
+      width: 8px;
+      height: 1em;
+      background: var(--accent);
+      vertical-align: text-bottom;
+      animation: blink 1s steps(1) infinite;
+    }
+
+    @keyframes blink { 50% { opacity: 0; } }
+
+    /* ── MAIN LAYOUT ── */
+    main {
+      max-width: 1100px;
+      margin: 0 auto;
+      padding: 4rem 2rem;
+      display: grid;
+      grid-template-columns: 1fr 300px;
+      gap: 3rem;
+      align-items: start;
+    }
+
+    @media (max-width: 768px) {
+      main { grid-template-columns: 1fr; }
+    }
+
+    /* ── SECTION TITLES ── */
+    .section-head {
+      display: flex;
+      align-items: center;
+      gap: 0.75rem;
+      margin-bottom: 1.75rem;
+    }
+
+    .section-head h2 {
+      font-size: 1.05rem;
+      font-weight: 600;
+      color: var(--text);
+    }
+
+    .section-head::after {
+      content: '';
+      flex: 1;
+      height: 1px;
+      background: var(--border);
+    }
+
+    .section-label {
+      font-family: 'JetBrains Mono', monospace;
+      font-size: 0.68rem;
+      color: var(--accent);
+      background: rgba(0, 217, 255, 0.07);
+      border: 1px solid rgba(0, 217, 255, 0.25);
+      padding: 0.2rem 0.55rem;
+      border-radius: 3px;
+      text-transform: uppercase;
+      letter-spacing: 0.08em;
+    }
+
+    /* ── ARTICLE CARD ── */
+    .articles { display: flex; flex-direction: column; gap: 1.5rem; }
+
+    .card {
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: 8px;
+      padding: 1.5rem;
+      transition: border-color 0.2s, background 0.2s;
+      cursor: pointer;
+    }
+
+    .card:hover {
+      border-color: var(--accent);
+      background: var(--surface2);
+    }
+
+    .card-meta {
+      display: flex;
+      align-items: center;
+      gap: 0.75rem;
+      margin-bottom: 0.85rem;
+    }
+
+    .card-date {
+      font-family: 'JetBrains Mono', monospace;
+      font-size: 0.72rem;
+      color: var(--muted);
+    }
+
+    .tag {
+      font-family: 'JetBrains Mono', monospace;
+      font-size: 0.68rem;
+      padding: 0.18rem 0.55rem;
+      border-radius: 3px;
+      background: var(--tag-bg);
+      color: var(--muted);
+      border: 1px solid var(--border);
+    }
+
+    .tag.network { color: #60a5fa; border-color: rgba(96, 165, 250, 0.3); }
+    .tag.security{ color: #f87171; border-color: rgba(248, 113, 113, 0.3); }
+    .tag.linux   { color: #a3e635; border-color: rgba(163, 230, 53, 0.3); }
+    .tag.cloud   { color: #c084fc; border-color: rgba(192, 132, 252, 0.3); }
+    .tag.infra   { color: #fb923c; border-color: rgba(251, 146, 60, 0.3); }
+
+    .card h3 {
+      font-size: 1.05rem;
+      font-weight: 600;
+      margin-bottom: 0.5rem;
+      line-height: 1.4;
+    }
+
+    .card p {
+      font-size: 0.88rem;
+      color: var(--muted);
+      line-height: 1.65;
+    }
+
+    .card-footer {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      margin-top: 1.1rem;
+      padding-top: 1rem;
+      border-top: 1px solid var(--border);
+    }
+
+    .read-time {
+      font-family: 'JetBrains Mono', monospace;
+      font-size: 0.7rem;
+      color: var(--muted);
+    }
+
+    .read-more {
+      font-size: 0.8rem;
+      color: var(--accent);
+      text-decoration: none;
+      font-family: 'JetBrains Mono', monospace;
+      display: flex;
+      align-items: center;
+      gap: 0.35rem;
+    }
+
+    .read-more:hover { text-decoration: underline; }
+
+    /* ── FEATURED CARD ── */
+    .card.featured {
+      border-color: rgba(0, 217, 255, 0.3);
+      background: linear-gradient(135deg, rgba(0, 217, 255, 0.04) 0%, var(--surface) 60%);
+      position: relative;
+      overflow: hidden;
+    }
+
+    .card.featured::before {
+      content: 'Featured';
+      position: absolute;
+      top: 1rem;
+      right: 1rem;
+      font-family: 'JetBrains Mono', monospace;
+      font-size: 0.65rem;
+      color: var(--accent);
+      background: rgba(0, 217, 255, 0.1);
+      border: 1px solid rgba(0, 217, 255, 0.3);
+      padding: 0.2rem 0.5rem;
+      border-radius: 3px;
+    }
+
+    /* ── SIDEBAR ── */
+    .sidebar { display: flex; flex-direction: column; gap: 2rem; }
+
+    .widget {
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: 8px;
+      padding: 1.25rem;
+    }
+
+    .widget-title {
+      font-family: 'JetBrains Mono', monospace;
+      font-size: 0.75rem;
+      color: var(--accent);
+      text-transform: uppercase;
+      letter-spacing: 0.1em;
+      margin-bottom: 1rem;
+    }
+
+    /* Profil */
+    .profile {
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      text-align: center;
+      gap: 0.75rem;
+    }
+
+    .avatar {
+      width: 72px;
+      height: 72px;
+      border-radius: 50%;
+      background: linear-gradient(135deg, var(--accent2), var(--accent));
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      font-size: 1.8rem;
+    }
+
+    .profile-name {
+      font-weight: 600;
+      font-size: 0.95rem;
+    }
+
+    .profile-bio {
+      font-size: 0.82rem;
+      color: var(--muted);
+      line-height: 1.55;
+    }
+
+    .profile-links {
+      display: flex;
+      gap: 0.6rem;
+      margin-top: 0.25rem;
+    }
+
+    .profile-link {
+      font-family: 'JetBrains Mono', monospace;
+      font-size: 0.72rem;
+      padding: 0.3rem 0.7rem;
+      border-radius: 4px;
+      border: 1px solid var(--border);
+      color: var(--muted);
+      text-decoration: none;
+      transition: all 0.2s;
+    }
+
+    .profile-link:hover {
+      border-color: var(--accent);
+      color: var(--accent);
+    }
+
+    /* Skills */
+    .skill-list { display: flex; flex-direction: column; gap: 0.75rem; }
+
+    .skill-item { display: flex; flex-direction: column; gap: 0.3rem; }
+
+    .skill-label {
+      display: flex;
+      justify-content: space-between;
+      font-size: 0.78rem;
+    }
+
+    .skill-label span:last-child {
+      font-family: 'JetBrains Mono', monospace;
+      font-size: 0.72rem;
+      color: var(--muted);
+    }
+
+    .skill-bar {
+      height: 4px;
+      background: var(--surface2);
+      border-radius: 2px;
+      overflow: hidden;
+    }
+
+    .skill-fill {
+      height: 100%;
+      background: linear-gradient(90deg, var(--accent2), var(--accent));
+      border-radius: 2px;
+      transition: width 1s ease;
+    }
+
+    /* Tags cloud */
+    .tag-cloud {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 0.5rem;
+    }
+
+    .tag-cloud .tag { cursor: pointer; transition: all 0.2s; }
+    .tag-cloud .tag:hover { color: var(--accent); border-color: var(--accent); }
+
+    /* Certifs */
+    .cert-list { display: flex; flex-direction: column; gap: 0.65rem; }
+
+    .cert {
+      display: flex;
+      align-items: center;
+      gap: 0.75rem;
+      font-size: 0.82rem;
+    }
+
+    .cert-icon {
+      width: 32px;
+      height: 32px;
+      border-radius: 6px;
+      background: var(--surface2);
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      font-size: 1rem;
+      flex-shrink: 0;
+    }
+
+    .cert-info { display: flex; flex-direction: column; }
+    .cert-name { font-weight: 500; font-size: 0.82rem; }
+    .cert-meta { font-size: 0.72rem; color: var(--muted); font-family: 'JetBrains Mono', monospace; }
+
+    /* ── FOOTER ── */
+    footer {
+      border-top: 1px solid var(--border);
+      padding: 2rem;
+      text-align: center;
+      font-family: 'JetBrains Mono', monospace;
+      font-size: 0.75rem;
+      color: var(--muted);
+    }
+
+    footer span { color: var(--accent); }
+
+    html { scroll-behavior: smooth; }
+    section[id], .card[id] { scroll-margin-top: 80px; }
+    .content { display: flex; flex-direction: column; gap: 3rem; }
+    .card { cursor: default; }
+    .card p + p { margin-top: 0.75rem; }
+    .card p strong { color: var(--text); font-weight: 600; }
+    .info-row {
+      display: flex; gap: 0.75rem; align-items: baseline;
+      margin-top: 1.1rem; padding-top: 1rem; border-top: 1px solid var(--border);
+      font-size: 0.85rem;
+    }
+    .info-row dt { font-family: 'JetBrains Mono', monospace; font-size: 0.72rem; color: var(--accent); text-transform: uppercase; letter-spacing: 0.08em; }
+    .info-row dd { color: var(--text); }
+    .skills-grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(210px, 1fr)); gap: 1.25rem; }
+    .skills-grid .card h3 { font-size: 0.98rem; margin-bottom: 0.8rem; }
+    .card ul.plain { list-style: none; display: flex; flex-direction: column; gap: 0.5rem; }
+    .card ul.plain li { font-size: 0.86rem; color: var(--muted); padding-left: 1.1rem; position: relative; }
+    .card ul.plain li::before { content: '›'; position: absolute; left: 0; color: var(--green); font-family: 'JetBrains Mono', monospace; }
+    .section-intro { color: var(--muted); font-size: 0.9rem; margin: -0.75rem 0 1.5rem; }
+    .stage-entreprise { font-size: 0.9rem; color: var(--accent); font-weight: 500; }
+    .stage-periode { font-family: 'JetBrains Mono', monospace; font-size: 0.74rem; color: var(--muted); margin-top: 0.2rem; }
+    .stage-missions-title { font-family: 'JetBrains Mono', monospace; font-size: 0.72rem; color: var(--accent); text-transform: uppercase; letter-spacing: 0.08em; margin: 1.1rem 0 0.6rem; }
+    .stage-tags { display: flex; flex-wrap: wrap; gap: 0.5rem; margin-top: 1.1rem; padding-top: 1rem; border-top: 1px solid var(--border); }
+    .profile-meta { font-family: 'JetBrains Mono', monospace; font-size: 0.72rem; color: var(--muted); }
+    .presentation-card { display: flex; gap: 1.75rem; align-items: flex-start; }
+    .presentation-card .profile { flex: 0 0 150px; }
+    .presentation-card .presentation-text { flex: 1; }
+    @media (max-width: 600px) {
+      .presentation-card { flex-direction: column; align-items: stretch; }
+      .presentation-card .profile { flex: none; }
+    }
+    /* ── VEILLE ── */
+    .veille-intro { margin-bottom: 1.5rem; }
+    .veille-meta { display: flex; flex-wrap: wrap; gap: 0.5rem; margin-top: 1rem; }
+    .timeline { list-style: none; position: relative; margin: 0 0 1.5rem 0.5rem; padding-left: 1.5rem; border-left: 1px solid var(--border); display: flex; flex-direction: column; gap: 1.4rem; }
+    .timeline li { position: relative; }
+    .timeline li::before { content: ''; position: absolute; left: calc(-1.5rem - 5px); top: 0.45rem; width: 9px; height: 9px; border-radius: 50%; background: var(--accent); box-shadow: 0 0 0 3px var(--bg); }
+    .timeline .t-date { font-family: 'JetBrains Mono', monospace; font-size: 0.72rem; color: var(--accent); }
+    .timeline .t-title { font-weight: 600; font-size: 0.95rem; margin: 0.15rem 0 0.25rem; }
+    .timeline .t-text { font-size: 0.85rem; color: var(--muted); line-height: 1.6; }
+    .veille-cols { display: grid; grid-template-columns: repeat(auto-fit, minmax(240px, 1fr)); gap: 1.25rem; margin-bottom: 1.5rem; }
+    .veille-cols .card h3 { font-size: 0.98rem; margin-bottom: 0.7rem; }
+    .sources { list-style: none; display: flex; flex-direction: column; gap: 0.5rem; }
+    .sources a { color: var(--accent); text-decoration: none; font-size: 0.84rem; }
+    .sources a:hover { text-decoration: underline; }
+    .sources span { color: var(--muted); font-size: 0.75rem; font-family: 'JetBrains Mono', monospace; }
+    /* ── PROJETS ── */
+    .projects-grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(260px, 1fr)); gap: 1.25rem; }
+    .project-card .card-meta { margin-bottom: 0.7rem; }
+    .project-card.placeholder { border-style: dashed; background: transparent; }
+    .project-card.placeholder h3, .project-card.placeholder p { color: var(--muted); }
+    .project-card .stage-tags { margin-top: 1rem; }
+    .project-full { grid-column: 1 / -1; }
+    /* ── TABLEAU DE SYNTHÈSE ── */
+    .synth-id { display: grid; grid-template-columns: repeat(auto-fit, minmax(200px, 1fr)); gap: 1rem 1.5rem; }
+    .synth-id dt { font-family: 'JetBrains Mono', monospace; font-size: 0.68rem; color: var(--accent); text-transform: uppercase; letter-spacing: 0.08em; }
+    .synth-id dd { font-size: 0.9rem; }
+    .table-wrap { overflow-x: auto; margin-top: 1.25rem; border: 1px solid var(--border); border-radius: 8px; background: var(--surface); }
+    table.synth { width: 100%; min-width: 820px; border-collapse: collapse; font-size: 0.84rem; }
+    table.synth th, table.synth td { padding: 0.7rem 0.75rem; border-bottom: 1px solid var(--border); text-align: left; vertical-align: middle; }
+    table.synth thead th { background: var(--surface2); font-family: 'JetBrains Mono', monospace; font-size: 0.68rem; color: var(--accent); text-transform: uppercase; letter-spacing: 0.04em; font-weight: 600; }
+    table.synth thead th.ch { text-align: center; cursor: help; }
+    table.synth tbody th { font-weight: 500; min-width: 150px; }
+    table.synth tbody th a { color: var(--text); text-decoration: none; border-bottom: 1px dotted var(--accent); }
+    table.synth tbody th a:hover { color: var(--accent); }
+    table.synth td.per { font-family: 'JetBrains Mono', monospace; font-size: 0.72rem; color: var(--muted); white-space: nowrap; }
+    table.synth td.ck { text-align: center; width: 78px; }
+    table.synth .yes { color: var(--green); font-weight: 700; font-size: 1rem; }
+    table.synth tr.grp td { background: rgba(0, 217, 255, 0.05); color: var(--accent); font-family: 'JetBrains Mono', monospace; font-size: 0.72rem; text-transform: uppercase; letter-spacing: 0.06em; }
+    table.synth td.empty { color: var(--muted); font-style: italic; }
+    table.synth tbody tr:last-child td, table.synth tbody tr:last-child th { border-bottom: none; }
+    .table-note { font-size: 0.76rem; color: var(--muted); margin-top: 0.75rem; font-family: 'JetBrains Mono', monospace; }
+    .comp-list { display: flex; flex-direction: column; gap: 0.6rem; }
+    details.comp { background: var(--surface); border: 1px solid var(--border); border-radius: 8px; padding: 0.8rem 1rem; }
+    details.comp summary { cursor: pointer; font-size: 0.9rem; font-weight: 500; display: flex; gap: 0.6rem; align-items: center; }
+    details.comp[open] { border-color: rgba(0, 217, 255, 0.3); }
+    details.comp ul.plain { list-style: none; display: flex; flex-direction: column; gap: 0.5rem; margin-top: 0.9rem; }
+    details.comp ul.plain li { font-size: 0.84rem; color: var(--muted); padding-left: 1.1rem; position: relative; }
+    details.comp ul.plain li::before { content: '›'; position: absolute; left: 0; color: var(--green); font-family: 'JetBrains Mono', monospace; }
+    @media (max-width: 900px) { .nav-links { gap: 1rem; flex-wrap: wrap; justify-content: flex-end; } nav { height: auto; padding: 0.6rem 1rem; } }
+  </style>
+</head>
+<body>
+
+<!-- NAVBAR -->
+<nav>
+  <a href="#" class="nav-logo">kerrian-ledroit</a>
+  <ul class="nav-links">
+    <li><a href="#presentation">présentation</a></li>
+    <li><a href="#competences">compétences</a></li>
+    <li><a href="#projets">projets</a></li>
+    <li><a href="#stages">stages</a></li>
+    <li><a href="#veille">veille</a></li>
+    <li><a href="#synthese">synthèse</a></li>
+  </ul>
+</nav>
+
+<!-- HERO -->
+<section class="hero">
+  <div class="hero-grid"></div>
+  <div class="hero-glow"></div>
+  <p class="hero-eyebrow">BTS SIO · Option SISR · Lycée Joliverie</p>
+  <h1>Kerrian LEDROIT<br /><span>Systèmes &amp; Réseaux</span></h1>
+  <p>Étudiant en première année de BTS SIO option SISR.</p>
+  <div class="hero-badges">
+    <span class="badge active">Cisco IOS</span>
+    <span class="badge active">Linux</span>
+    <span class="badge">Windows</span>
+    <span class="badge">pfSense</span>
+    <span class="badge">Stormshield</span>
+    <span class="badge">Active Directory</span>
+    <span class="badge">VLAN</span>
+  </div>
+
+  <!-- Terminal -->
+  <div class="terminal">
+    <div class="terminal-bar">
+      <div class="dot red"></div>
+      <div class="dot yellow"></div>
+      <div class="dot green"></div>
+      <span class="terminal-title">kerrian@sisr:~</span>
+    </div>
+    <div class="terminal-body">
+      <div><span class="prompt">kerrian@sisr:~$</span> <span class="cmd">whoami</span></div>
+      <div class="out">Kerrian LEDROIT — Étudiant BTS SIO SISR</div>
+      <div><span class="prompt">kerrian@sisr:~$</span> <span class="cmd">cat formation.txt</span></div>
+      <div class="accent">→ BTS SIO SISR — Lycée Joliverie</div>
+      <div><span class="prompt">kerrian@sisr:~$</span> <span class="cmd">ls stages/</span></div>
+      <div class="out">france-travail-nantes/</div>
+      <div><span class="prompt">kerrian@sisr:~$</span> <span class="cursor"></span></div>
+    </div>
+  </div>
+</section>
+
+<!-- MAIN -->
+<main>
+
+  <div class="content">
+
+    <!-- PRÉSENTATION -->
+    <section id="presentation">
+      <div class="section-head">
+        <span class="section-label">Présentation</span>
+        <h2>À propos de moi</h2>
+      </div>
+      <article class="card presentation-card">
+        <div class="profile">
+          <div class="avatar">🧑‍💻</div>
+          <div class="profile-name">Kerrian LEDROIT</div>
+          <div class="profile-meta">BTS SIO · Option SISR</div>
+        </div>
+        <div class="presentation-text">
+          <p>Bonjour ! Je m'appelle <strong>Kerrian LEDROIT</strong>, étudiant en première année de BTS SIO (Services Informatiques aux Organisations), option <strong>SISR</strong> (Solutions d'Infrastructure, Systèmes et Réseaux).</p>
+          <p>Ce portfolio présente mon profil, mes compétences techniques, mes projets et mes coordonnées.</p>
+          <dl class="info-row">
+            <dt>Formation</dt>
+            <dd>BTS SIO SISR — Lycée Joliverie</dd>
+          </dl>
+        </div>
+      </article>
+    </section>
+
+    <!-- COMPÉTENCES -->
+    <section id="competences">
+      <div class="section-head">
+        <span class="section-label">Compétences</span>
+        <h2>Compétences techniques</h2>
+      </div>
+      <div class="skills-grid">
+        <article class="card">
+          <h3>🌐 Réseaux</h3>
+          <ul class="plain">
+            <li>Cisco IOS (VLAN, spanning-tree, Inter-VLAN)</li>
+            <li>Protocoles TCP/IP, DNS, DHCP</li>
+          </ul>
+        </article>
+        <article class="card">
+          <h3>🖥️ Systèmes</h3>
+          <ul class="plain">
+            <li>Linux et Windows</li>
+            <li>Partition de disques</li>
+            <li>Sauvegardes de données</li>
+          </ul>
+        </article>
+        <article class="card">
+          <h3>🔒 Sécurité &amp; Outils</h3>
+          <ul class="plain">
+            <li>Wireshark / Analyse réseau</li>
+            <li>pfSense / Pare-feu</li>
+            <li>Stormshield / Pare-feu</li>
+            <li>Active Directory (AD)</li>
+          </ul>
+        </article>
+      </div>
+    </section>
+
+    <!-- PROJETS -->
+    <section id="projets">
+      <div class="section-head">
+        <span class="section-label">Projets</span>
+        <h2>Mes Projets</h2>
+      </div>
+      <p class="section-intro">Réalisations menées dans le cadre de mon BTS SIO SISR.</p>
+
+      <div class="projects-grid">
+
+        <!-- Projet 1 -->
+        <article class="card project-card project-full" id="projet-python">
+          <div class="card-meta">
+            <span class="card-date">5 – 8 janvier 2026</span>
+            <span class="tag linux">Python</span>
+            <span class="tag infra">Active Directory</span>
+            <span class="tag security">Sécurité</span>
+          </div>
+          <h3>Projet Python : gestion automatisée et sécurisée des utilisateurs, de l'AD à MariaDB</h3>
+          <p class="stage-periode">📍 Réalisé au Lycée La Joliverie · 4 jours</p>
+
+          <p style="margin-top:1rem"><strong>Objectif.</strong> Mettre en place une gestion automatisée et sécurisée des utilisateurs d'une entreprise, depuis l'annuaire Active Directory jusqu'au serveur de bases de données MariaDB, en appliquant les bonnes pratiques de sécurité et d'administration système avec Python, PowerShell et SQL.</p>
+          <p>Le projet automatise la création, la gestion et la suppression des comptes utilisateurs et de leurs bases de données.</p>
+
+          <div class="stage-missions-title">// fonctionnement</div>
+          <ul class="plain">
+            <li>Extraction des utilisateurs présents dans Active Directory via PowerShell</li>
+            <li>Traitement et normalisation des données avec Python</li>
+            <li>Génération puis exécution de scripts SQL</li>
+            <li>Une base de données dédiée pour chaque utilisateur</li>
+            <li>Droits limités selon le principe du moindre privilège</li>
+            <li>Mots de passe sécurisés par hachage (bcrypt)</li>
+          </ul>
+
+          <div class="stage-missions-title">// compétences développées</div>
+          <p>Le projet relie AD, Python, SQL et la sécurité, et développe des compétences en automatisation, administration système, gestion des accès et protection des données dans un contexte professionnel.</p>
+
+          <div class="stage-tags">
+            <span class="tag linux">Python</span>
+            <span class="tag infra">PowerShell</span>
+            <span class="tag infra">Active Directory</span>
+            <span class="tag cloud">MariaDB</span>
+            <span class="tag">SQL</span>
+            <span class="tag security">bcrypt</span>
+            <span class="tag security">Moindre privilège</span>
+          </div>
+        </article>
+
+        <!-- Projet 2 -->
+        <article class="card project-card project-full" id="projet-docker">
+          <div class="card-meta">
+            <span class="card-date">7 – 10 avril 2026</span>
+            <span class="tag cloud">Docker</span>
+            <span class="tag infra">Infra</span>
+            <span class="tag network">Réseau</span>
+          </div>
+          <h3>Projet Docker : conteneurisation et architecture haute disponibilité</h3>
+          <p class="stage-periode">📍 Réalisé au Lycée La Joliverie · 4 jours</p>
+
+          <p style="margin-top:1rem"><strong>Objectif.</strong> Mettre en place une infrastructure permettant d'héberger une application, dans un contexte professionnel simulé, et découvrir puis maîtriser les principes de la conteneurisation et les outils associés.</p>
+
+          <div class="stage-missions-title">// étapes du projet</div>
+          <ul class="plain">
+            <li><strong>Installation et prise en main :</strong> Docker installé et configuré, différence entre image et conteneur, cycle de vie (création, exécution, arrêt, suppression)</li>
+            <li><strong>Réseaux Docker :</strong> communication entre plusieurs conteneurs tout en garantissant leur isolation, pour simuler des architectures multi-services</li>
+            <li><strong>Volumes :</strong> persistance des données même après la suppression des conteneurs</li>
+            <li><strong>Application multi-conteneurs :</strong> serveur web, base de données MariaDB et phpMyAdmin, déployés automatiquement avec Docker Compose</li>
+            <li><strong>Haute disponibilité :</strong> répartiteur de charge HAProxy qui distribue les requêtes entre plusieurs serveurs web, pour améliorer performances et fiabilité</li>
+            <li><strong>Docker Swarm :</strong> gestion de conteneurs sur plusieurs machines</li>
+          </ul>
+
+          <div class="stage-missions-title">// compétences développées</div>
+          <p>Conteneurisation, gestion de réseaux, déploiement d'applications multi-services et mise en place d'architectures modernes, des connaissances aujourd'hui essentielles pour le déploiement d'applications.</p>
+
+          <div class="stage-tags">
+            <span class="tag cloud">Docker</span>
+            <span class="tag cloud">Docker Compose</span>
+            <span class="tag cloud">Docker Swarm</span>
+            <span class="tag network">HAProxy</span>
+            <span class="tag cloud">MariaDB</span>
+            <span class="tag infra">phpMyAdmin</span>
+            <span class="tag">Haute disponibilité</span>
+          </div>
+        </article>
+
+      </div>
+    </section>
+
+    <!-- STAGES -->
+    <section id="stages">
+      <div class="section-head">
+        <span class="section-label">Stages</span>
+        <h2>Mes Stages</h2>
+      </div>
+      <p class="section-intro">Expériences professionnelles réalisées dans le cadre de mon BTS SIO.</p>
+
+      <article class="card featured">
+        <div class="card-meta">
+          <span class="tag infra">Stage 1<sup>re</sup> année</span>
+          <span class="tag network">6 semaines</span>
+        </div>
+        <h3>Technicien &amp; Systèmes</h3>
+        <p class="stage-entreprise">France travail — Nantes (44)</p>
+        <p class="stage-periode">📅 10 mai 2026 — 19 juin 2026 · 6 semaines</p>
+        <p style="margin-top:1rem">Stage de première année effectué au sein du service informatique de France travail. Participation à la gestion des tickets utilisateurs, intervention sur sites et configuration de postes de prêt.</p>
+
+        <div class="stage-missions-title">// missions</div>
+        <ul class="plain">
+          <li>Câblage réseau et modification de position d'équipements réseaux</li>
+          <li>Résolution de tickets</li>
+        </ul>
+
+        <div class="stage-tags">
+          <span class="tag infra">Windows 11</span>
+          <span class="tag">Helpdesk</span>
+          <span class="tag network">Réseau LAN</span>
+        </div>
+      </article>
+    </section>
+
+    <!-- VEILLE TECHNOLOGIQUE -->
+    <section id="veille">
+      <div class="section-head">
+        <span class="section-label">Veille</span>
+        <h2>Veille technologique : l'évolution de l'IA française</h2>
+      </div>
+
+      <article class="card veille-intro">
+        <p>L'intelligence artificielle française s'est structurée très vite depuis 2023, autour d'un acteur de premier plan, <strong>Mistral AI</strong>, et d'une stratégie nationale qui mise sur la <strong>souveraineté</strong>, les modèles <strong>ouverts</strong> et les <strong>infrastructures de calcul</strong> en Europe. Cette veille retrace les grandes étapes jusqu'à fin novembre 2026.</p>
+        <div class="veille-meta">
+          <span class="tag network">IA générative</span>
+          <span class="tag security">Souveraineté</span>
+          <span class="tag linux">Open weights</span>
+          <span class="tag cloud">Datacenters</span>
+          <span class="tag">Mis à jour le 29/11/2026</span>
+        </div>
+      </article>
+
+      <div class="section-head" style="margin-bottom:1.25rem">
+        <span class="section-label">Chronologie</span>
+      </div>
+      <ol class="timeline">
+        <li>
+          <div class="t-date">Avril 2023</div>
+          <div class="t-title">Naissance de Mistral AI</div>
+          <div class="t-text">Fondée à Paris par Arthur Mensch, Guillaume Lample et Timothée Lacroix. Une série A suit dès décembre 2023.</div>
+        </li>
+        <li>
+          <div class="t-date">Février 2025</div>
+          <div class="t-title">Sommet pour l'action sur l'IA à Paris</div>
+          <div class="t-text">La France lance la 3<sup>e</sup> étape de sa stratégie nationale pour l'IA (6 février) et annonce 109 milliards d'euros d'investissements privés dans l'IA lors du sommet (10-12 février).</div>
+        </li>
+        <li>
+          <div class="t-date">Septembre 2025</div>
+          <div class="t-title">Série C menée par ASML</div>
+          <div class="t-text">Mistral lève 1,7 milliard d'euros pour une valorisation de 11,7 milliards d'euros, avec l'entrée au capital du néerlandais ASML.</div>
+        </li>
+        <li>
+          <div class="t-date">Mars 2026</div>
+          <div class="t-title">Financement de nouveaux datacenters</div>
+          <div class="t-text">Mistral lève 830 millions de dollars de dette pour construire ses propres capacités de calcul.</div>
+        </li>
+        <li>
+          <div class="t-date">Mai 2026</div>
+          <div class="t-title">Le Chat devient Mistral Vibe</div>
+          <div class="t-text">L'assistant de Mistral change de nom et évolue vers un agent capable de mener des tâches longues, y compris du code.</div>
+        </li>
+        <li>
+          <div class="t-date">Juin 2026</div>
+          <div class="t-title">VivaTech et nouveau soutien de l'État</div>
+          <div class="t-text">Le gouvernement prévoit 655 millions d'euros supplémentaires via France 2030 pour accélérer la stratégie nationale en matière d'IA.</div>
+        </li>
+        <li>
+          <div class="t-date">8 septembre 2026</div>
+          <div class="t-title">Série D de 3 milliards d'euros</div>
+          <div class="t-text">Menée par Samsung Electronics, elle valorise Mistral à plus de 21 milliards d'euros, soit la plus grosse levée en capital d'une entreprise tech européenne. Objectif annoncé : 200 MW de calcul d'ici 2027 et 1 GW d'ici 2030.</div>
+        </li>
+        <li>
+          <div class="t-date">29 octobre 2026</div>
+          <div class="t-title">Mistral Large 4 en poids ouverts</div>
+          <div class="t-text">Le plus gros modèle de Mistral est publié avec ses poids, téléchargeable et exécutable sur ses propres serveurs, sous une licence ouverte avec accord commercial distinct pour les services « Model as a Service ».</div>
+        </li>
+        <li>
+          <div class="t-date">Novembre 2026</div>
+          <div class="t-title">Agents, expansion et préparation de l'introduction en Bourse</div>
+          <div class="t-text">Mistral Studio gère désormais agents et applications (5 nov.), le rachat de SkipLabs est annoncé pour améliorer le code généré, Vibe Desktop sort sur macOS et Windows (18 nov.), un siège Asie-Pacifique ouvre à Singapour (20 nov.) et Deutsche Telekom investit 100 M€ (19 nov.). Arthur Mensch indique préparer une introduction en Bourse en Europe, sans cotation en 2026.</div>
+        </li>
+      </ol>
+
+      <div class="veille-cols">
+        <article class="card">
+          <h3>🔎 Tendances à retenir</h3>
+          <ul class="plain">
+            <li>Souveraineté : hébergement européen et maîtrise des données</li>
+            <li>Modèles ouverts (open weights) utilisables en interne</li>
+            <li>Course à la puissance de calcul et aux datacenters</li>
+            <li>Passage du simple chatbot aux agents autonomes</li>
+          </ul>
+        </article>
+        <article class="card">
+          <h3>🖥️ Lien avec le SISR</h3>
+          <ul class="plain">
+            <li>Déploiement self-hosted, cloud privé ou on-premises de modèles</li>
+            <li>Besoins en réseau, stockage et serveurs pour l'IA</li>
+            <li>Enjeux de sécurité et de confidentialité des données</li>
+          </ul>
+        </article>
+      </div>
+
+      <article class="card">
+        <h3 style="margin-bottom:0.8rem">📚 Sources</h3>
+        <ul class="sources">
+          <li><a href="https://www.info.gouv.fr/index.php/actualite/ia-une-nouvelle-impulsion-pour-la-strategie-nationale" target="_blank" rel="noopener">IA : une nouvelle impulsion pour la stratégie nationale</a> <span>info.gouv.fr</span></li>
+          <li><a href="https://www.info.gouv.fr/public/index.php/actualite/vivatech-2026-l-innovation-francaise-au-service-de-la-souverainete-numerique" target="_blank" rel="noopener">VivaTech 2026 : l'innovation française au service de la souveraineté numérique</a> <span>info.gouv.fr</span></li>
+          <li><a href="https://mistral.ai/fr/news/mistral-makes-sovereign-open-weight-ai-to-frontier/" target="_blank" rel="noopener">Annonce de la série D de Mistral AI</a> <span>mistral.ai</span></li>
+          <li><a href="https://www.presse-citron.net/mistral-acquisition-concurrencer-chatgpt-claude-codage/" target="_blank" rel="noopener">Mistral rachète SkipLabs pour concurrencer ChatGPT et Claude dans le code</a> <span>presse-citron.net · 09/11/2026</span></li>
+          <li><a href="https://www.actuia.com/acteur/mistral-ai/" target="_blank" rel="noopener">Mistral AI : dernières brèves</a> <span>actuia.com</span></li>
+          <li><a href="https://www.blog-nouvelles-technologies.fr/319394/quest-ce-que-mistral-ai/" target="_blank" rel="noopener">Qu'est-ce que Mistral AI ?</a> <span>blog-nouvelles-technologies.fr · 05/11/2026</span></li>
+        </ul>
+      </article>
+    </section>
+
+    <!-- TABLEAU DE SYNTHÈSE -->
+    <section id="synthese">
+      <div class="section-head">
+        <span class="section-label">Épreuve E4</span>
+        <h2>Tableau de synthèse des réalisations professionnelles</h2>
+      </div>
+
+      <article class="card">
+        <dl class="synth-id">
+          <div><dt>Diplôme</dt><dd>BTS Services Informatiques aux Organisations</dd></div>
+          <div><dt>Session</dt><dd>2026</dd></div>
+          <div><dt>Candidat</dt><dd>LEDROIT Kerrian · N° 13</dd></div>
+          <div><dt>Centre de formation</dt><dd>Lycée La Joliverie</dd></div>
+          <div><dt>Option</dt><dd>☒ SISR &nbsp; ▢ SLAM</dd></div>
+        </dl>
+      </article>
+
+      <div class="table-wrap">
+        <table class="synth">
+          <thead>
+            <tr><th class="first">Réalisations professionnelles</th><th class="first">Période</th><th class="ch" title="Gérer le patrimoine informatique">C1 · Patrimoine</th><th class="ch" title="Répondre aux incidents et aux demandes d’assistance et d’évolution">C2 · Incidents</th><th class="ch" title="Développer la présence en ligne de l’organisation">C3 · Présence en ligne</th><th class="ch" title="Travailler en mode projet">C4 · Mode projet</th><th class="ch" title="Mettre à disposition des utilisateurs un service informatique">C5 · Service utilisateurs</th><th class="ch" title="Organiser son développement professionnel">C6 · Dév. professionnel</th></tr>
+          </thead>
+          <tbody>
+            <tr class="grp"><td colspan="8">Réalisations en cours de formation</td></tr>
+            <tr><th scope="row"><a href="#projet-python">Projet Python</a></th><td class="per">05/01/2026 au 08/01/2026</td><td class="ck"><span class="yes" title="Compétence mise en œuvre">✔</span></td><td class="ck"></td><td class="ck"></td><td class="ck"><span class="yes" title="Compétence mise en œuvre">✔</span></td><td class="ck"><span class="yes" title="Compétence mise en œuvre">✔</span></td><td class="ck"><span class="yes" title="Compétence mise en œuvre">✔</span></td></tr>
+            <tr><th scope="row">Projet GSB</th><td class="per">13/01/2026 au 31/03/2026</td><td class="ck"><span class="yes" title="Compétence mise en œuvre">✔</span></td><td class="ck"></td><td class="ck"><span class="yes" title="Compétence mise en œuvre">✔</span></td><td class="ck"><span class="yes" title="Compétence mise en œuvre">✔</span></td><td class="ck"></td><td class="ck"><span class="yes" title="Compétence mise en œuvre">✔</span></td></tr>
+            <tr><th scope="row"><a href="#projet-docker">Projet Docker</a></th><td class="per">07/04/2026 au 09/04/2026</td><td class="ck"><span class="yes" title="Compétence mise en œuvre">✔</span></td><td class="ck"></td><td class="ck"></td><td class="ck"><span class="yes" title="Compétence mise en œuvre">✔</span></td><td class="ck"></td><td class="ck"><span class="yes" title="Compétence mise en œuvre">✔</span></td></tr>
+            <tr class="grp"><td colspan="8">Réalisations en milieu professionnel en cours de première année</td></tr>
+            <tr><th scope="row"><a href="#stages">Stage à France Travail</a></th><td class="per">10/05/2026 au 19/06/2026</td><td class="ck"><span class="yes" title="Compétence mise en œuvre">✔</span></td><td class="ck"><span class="yes" title="Compétence mise en œuvre">✔</span></td><td class="ck"></td><td class="ck"></td><td class="ck"><span class="yes" title="Compétence mise en œuvre">✔</span></td><td class="ck"></td></tr>
+            <tr class="grp"><td colspan="8">Réalisations en milieu professionnel en cours de seconde année</td></tr>
+            <tr><td colspan="8" class="empty">À compléter</td></tr>
+          </tbody>
+        </table>
+      </div>
+      <p class="table-note">✔ = compétence mise en œuvre lors de la réalisation. Survole un en-tête pour voir l'intitulé complet.</p>
+
+      <div class="section-head" style="margin:1.75rem 0 1rem">
+        <span class="section-label">Référentiel</span>
+        <h2>Détail des compétences</h2>
+      </div>
+      <div class="comp-list">
+        <details class="comp">
+          <summary><span class="tag">C1</span> Gérer le patrimoine informatique</summary>
+          <ul class="plain"><li>Recenser et identifier les ressources numériques</li><li>Exploiter des référentiels, normes et standards adoptés par le prestataire informatique</li><li>Mettre en place et vérifier les niveaux d’habilitation associés à un service</li><li>Vérifier les conditions de la continuité d’un service informatique</li><li>Gérer des sauvegardes</li><li>Vérifier le respect des règles d’utilisation des ressources numériques</li></ul>
+        </details>
+        <details class="comp">
+          <summary><span class="tag">C2</span> Répondre aux incidents et aux demandes d’assistance et d’évolution</summary>
+          <ul class="plain"><li>Collecter, suivre et orienter des demandes</li><li>Traiter des demandes concernant les services réseau et système, applicatifs</li><li>Traiter des demandes concernant les applications</li></ul>
+        </details>
+        <details class="comp">
+          <summary><span class="tag">C3</span> Développer la présence en ligne de l’organisation</summary>
+          <ul class="plain"><li>Participer à la valorisation de l’image de l’organisation sur les médias numériques en tenant compte du cadre juridique et des enjeux économiques</li><li>Référencer les services en ligne de l’organisation et mesurer leur visibilité.</li><li>Participer à l’évolution d’un site Web exploitant les données de l’organisation.</li></ul>
+        </details>
+        <details class="comp">
+          <summary><span class="tag">C4</span> Travailler en mode projet</summary>
+          <ul class="plain"><li>Analyser les objectifs et les modalités d’organisation d’un projet</li><li>Planifier les activités</li><li>Évaluer les indicateurs de suivi d’un projet et analyser les écarts</li></ul>
+        </details>
+        <details class="comp">
+          <summary><span class="tag">C5</span> Mettre à disposition des utilisateurs un service informatique</summary>
+          <ul class="plain"><li>Réaliser les tests d’intégration et d’acceptation d’un service</li><li>Déployer un service</li><li>Accompagner les utilisateurs dans la mise en place d’un service</li></ul>
+        </details>
+        <details class="comp">
+          <summary><span class="tag">C6</span> Organiser son développement professionnel</summary>
+          <ul class="plain"><li>Mettre en place son environnement d’apprentissage personnel</li><li>Mettre en œuvre des outils et stratégies de veille informationnelle</li><li>Gérer son identité professionnelle</li><li>Développer son projet professionnel</li></ul>
+        </details>
+      </div>
+    </section>
+
+  </div>
+
+  <!-- SIDEBAR -->
+  <aside class="sidebar">
+
+    <!-- Tags -->
+    <div class="widget">
+      <div class="widget-title">// technologies</div>
+      <div class="tag-cloud">
+        <span class="tag network">VLAN</span>
+        <span class="tag network">Spanning-tree</span>
+        <span class="tag network">Inter-VLAN</span>
+        <span class="tag network">TCP/IP</span>
+        <span class="tag network">DNS</span>
+        <span class="tag network">DHCP</span>
+        <span class="tag security">pfSense</span>
+        <span class="tag security">Wireshark</span>
+        <span class="tag linux">Linux</span>
+        <span class="tag infra">Windows</span>
+        <span class="tag security">Pare-feu Stormshield</span>
+        <span class="tag infra">Active Directory</span>
+      </div>
+    </div>
+
+  </aside>
+</main>
+
+<!-- FOOTER -->
+<footer>
+  <span>kerrian-ledroit</span> — BTS SIO SISR · Lycée Joliverie
+</footer>
+
+</body>
+</html>
